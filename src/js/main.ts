@@ -1089,8 +1089,8 @@ async function shareApp(this: HTMLButtonElement): Promise<void> {
 
 // Function to start on page load
 window.addEventListener('load', async (): Promise<void> => {
-	const shareBtn = document.querySelector<HTMLButtonElement>('#shareBtn');
-	if (shareBtn) {
+	const shareBtn = document.getElementById('shareBtn');
+	if (shareBtn instanceof HTMLButtonElement) {
 		shareBtn.addEventListener('click', shareApp);
 		shareBtn.hidden = false;
 	}
