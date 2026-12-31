@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
       - name: 'Checkout source code'
         uses: 'actions/checkout@v7'
         with:
