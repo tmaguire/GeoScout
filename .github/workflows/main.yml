@@ -1,5 +1,7 @@
 name: 'Bump Version'
 
+permissions: {}
+
 on:
   push:
     branches:
@@ -9,13 +11,14 @@ jobs:
   bump-version:
     name: 'Bump Version on main'
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: write
     steps:
-      - uses: GitHubSecurityLab/actions-permissions/monitor@v1
       - name: 'Checkout source code'
         uses: 'actions/checkout@v7'
         with:
           ref: ${{ github.ref }}
+        
       - name: 'cat package.json'
         run: cat ./package.json
       - name:  'Automated Version Bump'
