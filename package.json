@@ -64,7 +64,7 @@
 		"@types/jsonwebtoken": "^9.0.10",
 		"@types/lambda-rate-limiter": "^3.0.2",
 		"@types/qrcode": "^1.5.6",
-		"@types/react": "^19.3.3",
+		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
 		"@types/serviceworker": "^0.0.211",
 		"@types/tabulator-tables": "^6.3.7",
