@@ -1058,8 +1058,42 @@ async function createRestoreCode(): Promise<void> {
 		});
 }
 
+async function shareApp(this: HTMLButtonElement): Promise<void> {
+	// Share the public page with the promo image, regardless of the current route.
+	if (typeof navigator.share === 'function') {
+		this.disabled = true;
+		try {
+			await navigator.share({ title: appName, url: appUrl });
+			return;
+		} catch (error) {
+			if (error instanceof DOMException && error.name === 'AbortError') {
+				return;
+			}
+		} finally {
+			this.disabled = false;
+		}
+	}
+
+	await Swal.fire({
+		title: `Share ${appName}`,
+		input: 'text',
+		inputLabel: 'Copy this link to share with friends',
+		inputValue: appUrl,
+		inputAttributes: { readonly: 'true' },
+		didOpen: () => Swal.getInput()?.select(),
+		confirmButtonText: 'Close',
+		buttonsStyling: false,
+		customClass: { confirmButton: 'btn btn-primary m-1 shadow' },
+	});
+}
+
 // Function to start on page load
 window.addEventListener('load', async (): Promise<void> => {
+	const shareBtn = document.getElementById('shareBtn');
+	if (shareBtn instanceof HTMLButtonElement) {
+		shareBtn.addEventListener('click', shareApp);
+		shareBtn.hidden = false;
+	}
 	// Create router
 	router = new Navigo('/');
 	// Define hooks for all routes
