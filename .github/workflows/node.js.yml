@@ -3,6 +3,8 @@
 
 name: Test build process
 
+permissions: {}
+
 on:
   push:
     branches: [ "main" ]
